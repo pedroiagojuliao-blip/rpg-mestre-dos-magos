@@ -154,6 +154,7 @@
     if (view !== 'table') state.activeCampaign = null;
     $$('.nav-item').forEach(item => item.classList.toggle('active', item.dataset.view === view));
     $('#sidebar').classList.remove('open');
+    document.body.classList.remove('mobile-menu-open');
     renderView();
   }
 
@@ -1633,6 +1634,10 @@
   }
 
   document.addEventListener('click', async event => {
+    if (document.body.classList.contains('mobile-menu-open') && !event.target.closest('#sidebar, #menu-toggle')) {
+      $('#sidebar').classList.remove('open');
+      document.body.classList.remove('mobile-menu-open');
+    }
     const masterWorkspaceAction=event.target.closest('[data-master-action]');
     if(masterWorkspaceAction){await handleMasterWorkspaceAction(masterWorkspaceAction);return;}
     const ruleAction=event.target.closest('[data-rule-action]');
@@ -1680,7 +1685,17 @@
     $('#auth-form').addEventListener('submit',handleAuth);
     $('#auth-toggle').addEventListener('click',()=>authMode(!state.isRegister));
     $('#logout-btn').addEventListener('click',logout);
-    $('#menu-toggle').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
+    $('#menu-toggle').addEventListener('click',()=>{
+      const open=!$('#sidebar').classList.contains('open');
+      $('#sidebar').classList.toggle('open',open);
+      document.body.classList.toggle('mobile-menu-open',open);
+    });
+    window.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&document.body.classList.contains('mobile-menu-open')){
+        $('#sidebar').classList.remove('open');
+        document.body.classList.remove('mobile-menu-open');
+      }
+    });
     $('#top-profile').addEventListener('click',()=>toast(`${state.profile?.display_name || 'Conta'} · ${state.user?.email || ''}`));
     window.addEventListener('online',()=>setConnection(true,'Conexão restabelecida'));
     window.addEventListener('offline',()=>setConnection(false,'Sem conexão com a internet'));

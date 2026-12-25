@@ -184,3 +184,92 @@
 .combat-action-buttons .btn{flex:1 1 110px;font-size:8px;padding:8px}
 .combat-action-buttons .btn:disabled{opacity:.38;cursor:not-allowed;filter:grayscale(.65)}
 @media(max-width:760px){.combat-action-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.combat-action-buttons .btn{min-width:0}}
+
+/* Revisão global de hitboxes: alvos confortáveis para mouse, toque e teclado. */
+:where(button,a,[role="button"],input:not(.paper-field),select,textarea,summary){
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+button:not(.skill-roll-target){min-height:44px}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:44px;
+  line-height:1.25;
+}
+.btn-primary span{float:none;margin-left:auto}
+.icon-btn{
+  display:inline-grid;
+  place-items:center;
+  min-width:44px;
+  min-height:44px;
+  padding:0;
+  flex:0 0 auto;
+}
+.nav-item{min-height:46px}
+.text-link,.link-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:42px;
+  padding:8px 12px;
+  line-height:1.2;
+}
+.modal-close{
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  min-height:44px;
+  padding:0;
+  top:5px;
+  right:5px;
+  z-index:2;
+}
+.search-input,.compendium-search,.feed-compose input,
+.sheet-extra-controls select,.rule-action-panel select,.versatility-section select{
+  min-height:44px;
+}
+.sheet-page-tab,.compendium-tab{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:10px 14px;
+  line-height:1.2;
+}
+.training-pick-grid label{
+  min-height:40px;
+  padding:6px;
+  border-radius:5px;
+}
+.training-pick-grid input,
+input[type="checkbox"],input[type="radio"]{
+  width:18px;
+  height:18px;
+  flex:0 0 auto;
+}
+button:focus-visible,a:focus-visible,[role="button"]:focus-visible,
+input:not(.paper-field):focus-visible,select:focus-visible,
+textarea:focus-visible,summary:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:2px;
+}
+button:disabled{cursor:not-allowed}
+body.mobile-menu-open .workspace::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:8;
+  background:#050507b8;
+  cursor:pointer;
+}
+@media(max-width:760px){
+  .page-actions{gap:8px}
+  .page-actions .btn{min-height:44px;flex:1 1 auto}
+  .sheet-page-tab,.compendium-tab{min-height:44px;padding:10px 12px}
+  .modal-actions{flex-wrap:wrap}
+  .modal-actions .btn{min-width:112px}
+}
