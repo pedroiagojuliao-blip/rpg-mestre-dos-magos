@@ -19,7 +19,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cat .rmm-transfer/*.part > /tmp/rmm-site.zip
+          cat .rmm-transfer/*.b64 | base64 -d > /tmp/rmm-site.zip
           python - <<'PY'
           from pathlib import Path
           from zipfile import ZipFile
