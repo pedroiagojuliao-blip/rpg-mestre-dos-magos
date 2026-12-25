@@ -35,6 +35,7 @@
 .paper-field:focus{z-index:3;background:#fff9;outline:1px solid #8f1d2c;border-radius:2px;box-shadow:0 0 0 2px #8f1d2c25}
 .paper-field::placeholder{color:#8a8585}
 .paper-circle-value{text-align:center;border-radius:50%;background:#fff9;font:700 clamp(9px,1.45vw,14px)/1 Cinzel,Georgia,serif;padding:0}
+.paper-skill-value{text-align:center;font-weight:700;font-variant-numeric:tabular-nums;padding:0}
 .paper-area{resize:none;white-space:pre-wrap;overflow:auto;padding:0 2px;background:#ffffff08;font:500 clamp(5px,.88vw,8px)/1.65 Inter,Arial,sans-serif}
 .original-sheet-savebar{max-width:760px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0 2px}
 .original-sheet-savebar>span{max-width:350px;color:#948b8e;font-size:9px;line-height:1.5}
