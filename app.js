@@ -537,6 +537,7 @@
       </details>
         <div class="sheet-extra-controls"><label>Vincular à campanha<select name="campaign_id">${campaignOptions}</select></label><small>Este vínculo controla quem consegue acessar a ficha na mesa.</small></div>
         <section class="paper-page paper-page-one active" data-paper-page="1" aria-label="Ficha de agente, primeira página">
+          <img class="paper-background" src="/assets/ordem-paranormal-ficha-1.webp" alt="" aria-hidden="true" draggable="false" decoding="async">
           <div class="paper-overlay">
             ${paperField('name',c.name,10.8,3.45,28.1,2.15,{label:'Nome do personagem',maxlength:80})}
             ${paperField('player_name',meta.player_name || state.profile?.display_name || '',40.8,3.45,13.8,2.15,{label:'Jogador',maxlength:48})}
@@ -568,6 +569,7 @@
           </div>
         </section>
         <section class="paper-page paper-page-two" data-paper-page="2" aria-label="Ficha de agente, segunda página" hidden>
+          <img class="paper-background" src="/assets/ordem-paranormal-ficha-2.webp" alt="" aria-hidden="true" draggable="false" decoding="async">
           <div class="paper-overlay">
             ${paperField('ritual_dt',meta.ritual_dt ?? '',80.5,2.45,6.2,2.5,{label:'DT de rituais',className:'paper-resource-value'})}
             ${ritualFields}
