@@ -1,0 +1,51 @@
+name: Expand RPG Mestre dos Magos package
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".rmm-transfer/**"
+permissions:
+  contents: write
+jobs:
+  unpack:
+    if: contains(github.event.head_commit.message, 'RMM_TRANSFER_PACKAGE')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: true
+      - name: Expand package into repository root
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat .rmm-transfer/*.part > /tmp/rmm-site.zip
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import shutil
+          root = Path.cwd()
+          extracted = Path('/tmp/rmm-extracted')
+          extracted.mkdir(parents=True, exist_ok=True)
+          with ZipFile('/tmp/rmm-site.zip') as archive:
+              archive.extractall(extracted)
+          source = extracted / 'RPG_Mestre_dos_Magos'
+          if not (source / 'index.html').is_file():
+              raise SystemExit('Pacote inválido: index.html não encontrado.')
+          for item in source.iterdir():
+              target = root / item.name
+              if item.is_dir():
+                  shutil.copytree(item, target, dirs_exist_ok=True)
+              else:
+                  shutil.copy2(item, target)
+          shutil.rmtree(root / '.rmm-transfer')
+          PY
+      - name: Commit expanded website
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy RPG Mestre dos Magos V2.2 source"
+          git push origin HEAD:main
