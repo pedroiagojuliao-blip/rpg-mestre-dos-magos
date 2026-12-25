@@ -2,6 +2,7 @@
   'use strict';
 
   const CONFIG = window.RMM_SUPABASE_CONFIG || {};
+  const AUTH_REDIRECT_URL = 'https://rpg-mestre-dos-magos.vercel.app/';
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const state = {
@@ -63,23 +64,35 @@
         const role = $('#account-role').value;
         const { data, error } = await state.supabase.auth.signUp({
           email, password,
-          options: { data: { display_name: displayName, preferred_role: role }, emailRedirectTo: location.href.split('#')[0] }
+          options: { data: { display_name: displayName, preferred_role: role }, emailRedirectTo: AUTH_REDIRECT_URL }
         });
         if (error) throw error;
         if (data.session) {
           toast('Conta criada. Bem-vindo à mesa!');
           await bootstrap(data.session.user);
         } else {
-          setAuthMessage('Cadastro recebido! Confira seu e-mail para confirmar a conta. Depois, entre com sua senha.');
+          setAuthMessage('Cadastro recebido! Confirme pelo link enviado ao seu e-mail. O link deve retornar para o RPG Mestre dos Magos; se abrir localhost:3000, a URL/modelo de confirmação do Supabase ainda precisa de correção.');
           authMode(false);
-          setAuthMessage('Cadastro recebido! Confira seu e-mail para confirmar a conta. Depois, entre com sua senha.');
+          setAuthMessage('Cadastro recebido! Confirme pelo link enviado ao seu e-mail. O link deve retornar para o RPG Mestre dos Magos; se abrir localhost:3000, a URL/modelo de confirmação do Supabase ainda precisa de correção.');
         }
       } else {
         const { data, error } = await state.supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
         await bootstrap(data.user);
       }
-    } catch (error) { setAuthMessage(error.message || 'Não foi possível autenticar.', true); }
+    } catch (error) {
+      const code = error?.code || error?.error_code || '';
+      const message = String(error?.message || '');
+      if (code === 'over_email_send_rate_limit' || /over_email_send_rate_limit|email rate limit/i.test(message)) {
+        setAuthMessage('O serviço de e-mail atingiu o limite de envios do Supabase. Novos códigos e confirmações estão temporariamente bloqueados. Não tente criar a conta repetidamente; é necessário aguardar a liberação do limite ou configurar SMTP personalizado.', true);
+      } else if (code === 'email_not_confirmed') {
+        setAuthMessage('Sua conta ainda aguarda confirmação do e-mail. Abra a mensagem de confirmação. Se o link levar para localhost:3000, a URL-base e o modelo de e-mail do Supabase precisam ser ajustados.', true);
+      } else if (code === 'invalid_credentials') {
+        setAuthMessage('E-mail ou senha incorretos. Se acabou de se cadastrar, confirme primeiro o e-mail antes de entrar.', true);
+      } else {
+        setAuthMessage(message || 'Não foi possível autenticar. Tente novamente mais tarde.', true);
+      }
+    }
     finally { setBusy(button, false); }
   }
 
