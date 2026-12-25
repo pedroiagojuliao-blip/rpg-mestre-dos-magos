@@ -20,7 +20,7 @@ jobs:
         run: |
           set -euo pipefail
           cat .rmm-transfer/*.part > /tmp/rmm-site.zip
-          echo 'cc7022f588d07d8e07242b274ad01a40bf0b23810777bb02ee11dfb1354f4f9e  /tmp/rmm-site.zip' | sha256sum -c -
+          echo 'f0a03fd058212935a882d032103eb921ccb3cff2859b7fc8af24960fd9088cf4  /tmp/rmm-site.zip' | sha256sum -c -
           python - <<'PY'
           from pathlib import Path
           from zipfile import ZipFile
