@@ -1,0 +1,18 @@
+{
+  "name": "RPG Mestre dos Magos 2.0",
+  "short_name": "Mestre dos Magos",
+  "description": "Mesa digital de investigação paranormal, fichas e campanhas multiplayer.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d0d10",
+  "theme_color": "#0d0d10",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "version": "2.0.0"
+}
