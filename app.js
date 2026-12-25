@@ -414,6 +414,12 @@
 
   // Catálogo de perícias e respectivos atributos-base carregado pelo motor de regras.
   const originalSheetSkills = window.RMM_RULES.skills.map(skill => [skill.key, skill.label, skill.attribute, skill.trainedOnly, skill.load, skill.kit]);
+  // Alinhamento dos valores nas colunas impressas da ficha original.
+  const paperSkillColumns = {
+    bonus: { x: 79.8, width: 2.7 },
+    training: { x: 84.0, width: 3.0 },
+    other: { x: 88.4, width: 3.0 }
+  };
   const paperField = (name, value, x, y, w, h, opts = {}) =>
     `<input class="paper-field ${opts.className || ''}" style="--x:${x}%;--y:${y}%;--w:${w}%;--h:${h}%" name="${name}" aria-label="${escapeHtml(opts.label || name)}" type="${opts.type || 'text'}" value="${escapeHtml(value ?? '')}" ${opts.maxlength ? `maxlength="${opts.maxlength}"` : ''} ${opts.inputmode ? `inputmode="${opts.inputmode}"` : ''} ${opts.min !== undefined ? `min="${opts.min}"` : ''} ${opts.max !== undefined ? `max="${opts.max}"` : ''} ${opts.step !== undefined ? `step="${opts.step}"` : ''} ${opts.list ? `list="${escapeHtml(opts.list)}"` : ''} autocomplete="off">`;
   const paperArea = (name, value, x, y, w, h, label) =>
@@ -461,9 +467,9 @@
       const bonus = (value.bonus === '' || value.bonus == null) && wasLegacyTrained ? '5' : (value.bonus ?? '');
       const trained = wasLegacyTrained && value.training === '2' ? '' : (value.training ?? '');
       const top = 18.35 + i * 1.96;
-      return paperField(`skill_${key}_bonus`,bonus,77.4,top,2.7,1.25,{label:`${label}: bônus de perícia (0, 5, 10 ou 15)`,type:'number',inputmode:'numeric',min:0,max:15,step:5}) +
-        paperField(`skill_${key}_training`,trained,81.0,top,3.0,1.25,{label:`${label}: modificador de treino`,type:'number',inputmode:'numeric',min:-99,max:99,step:1}) +
-        paperField(`skill_${key}_other`,value.other ?? '',85.0,top,3.0,1.25,{label:`${label}: outros modificadores`,type:'number',inputmode:'numeric',min:-99,max:99,step:1});
+      return paperField(`skill_${key}_bonus`,bonus,paperSkillColumns.bonus.x,top,paperSkillColumns.bonus.width,1.25,{label:`${label}: bônus de perícia (0, 5, 10 ou 15)`,className:'paper-skill-value',type:'number',inputmode:'numeric',min:0,max:15,step:5}) +
+        paperField(`skill_${key}_training`,trained,paperSkillColumns.training.x,top,paperSkillColumns.training.width,1.25,{label:`${label}: modificador de treino`,className:'paper-skill-value',type:'number',inputmode:'numeric',min:-99,max:99,step:1}) +
+        paperField(`skill_${key}_other`,value.other ?? '',paperSkillColumns.other.x,top,paperSkillColumns.other.width,1.25,{label:`${label}: outros modificadores`,className:'paper-skill-value',type:'number',inputmode:'numeric',min:-99,max:99,step:1});
     }).join('');
     const skillRollTargets = originalSheetSkills.map(([key,label,,trainedOnly],i) => {
       const top = 18.15 + i * 1.96;
