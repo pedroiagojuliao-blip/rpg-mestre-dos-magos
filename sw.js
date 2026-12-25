@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rmm-shell-v13-img-elements';
+const CACHE_NAME = 'rmm-shell-v14-auth-redirect';
 const APP_SHELL = ['./', './index.html', './styles.css', './rmm-rules.js', './rmm-content.js', './app.js', './supabase-config.js', './manifest.webmanifest', './icon.svg', './assets/ordem-paranormal-ficha-1.webp', './assets/ordem-paranormal-ficha-2.webp', './assets/paranormal-investigation.webp'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
